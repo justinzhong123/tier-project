@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工商科學校 Tier 表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a bit of game-board energy, still readable as reference
+   IDEA the classic tier-list board: colored rank blocks on the left, school chips lined up on the right
+   PICTURE one board per county (small multiples), or one big board when a county is picked
+   COLOUR near-black board ink on white; tier blocks purple / blue / slate / coral; 工科 orange, 商科 teal
+   TYPE Outfit 800 for tier letters, Noto Sans TC for everything Chinese
+   LAYOUT title + filters on top, boards in a 2–3 column grid on laptop, one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161c,#eceef3);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e4e6ec,#262a33);--card:light-dark(#f6f7f9,#171a21);--chip:light-dark(#ffffff,#222631);--t1:#7b5cff;--t2:#2f7df6;--t3:#6b7384;--t4:#f0605d;--eng:#ff8a1f;--biz:#14a79a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-bottom:8px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:900;text-wrap:balance}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px}
+.ctl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--mute)}
+.btn:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg .btn[aria-pressed=true][data-c=工科]{background:var(--eng);border-color:var(--eng);color:#fff}
+.seg .btn[aria-pressed=true][data-c=商科]{background:var(--biz);border-color:var(--biz);color:#fff}
+</style>
+<header class="band top">
+  <div>
+    <h1>各縣市工科・商科學校 Tier 表</h1>
+    <p class="sub">全台開設商業與管理群（商科）、電機與電子群（工科）的學校，共 /*__NSCHOOLS__*/ 校。T1 第一志願、T2 次熱門公立、T3 其他公立、T4 私立。</p>
+  </div>
+  <div class="ctl">
+    <div class="row seg" id="cats" role="group" aria-label="類別"></div>
+    <div class="row" id="cities" role="group" aria-label="縣市"></div>
+  </div>
+</header>
+
+<style>
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px;padding-top:8px}
+.boards.one{grid-template-columns:minmax(0,1fr)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 2px 4px}
+.bh h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.01em}
+.bh span{color:var(--mute);font-size:14px;white-space:nowrap}
+.tier{display:grid;grid-template-columns:64px minmax(0,1fr);border-radius:10px;overflow:hidden;background:var(--bg);border:1px solid var(--line);min-height:58px}
+.one .tier{grid-template-columns:96px minmax(0,1fr);min-height:84px}
+.tl{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Outfit,sans-serif;font-weight:800;font-size:24px;line-height:1}
+.one .tl{font-size:34px}
+.tl small{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:12px;margin-top:4px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-content:center}
+.chip{background:var(--chip);border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:8px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.3;animation:pop .25s ease both}
+.one .chip{font-size:17px;padding:10px 14px}
+.chip em{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;align-self:center;padding:0 4px}
+.chip{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.chip:hover{border-color:var(--cc)}
+.chip:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
+.chip[aria-expanded=true]{background:color-mix(in srgb,var(--cc) 14%,var(--chip));border-color:var(--cc)}
+.det{border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:10px;background:var(--chip);padding:14px 16px;display:flex;flex-direction:column;gap:10px;animation:pop .2s ease both}
+.det h4{margin:0;font-size:18px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.det h4 span{font-size:14px;font-weight:400;color:var(--mute)}
+.dg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dg b{font-size:13px;font-weight:700;color:#fff;background:var(--gc);border-radius:6px;padding:2px 8px;margin-right:4px}
+.dg i{font-style:normal;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.dg i span{color:var(--mute);font-variant-numeric:tabular-nums}
+.gt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.gt th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gt th:first-child,.gt td:first-child{text-align:left;padding-left:0}
+.gt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.gt td:first-child{font-weight:500;white-space:normal}
+.gt .n{display:block;white-space:nowrap}
+.gt .c{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.gt .sum td{font-weight:700;border-bottom:0}
+.scroll{overflow-x:auto}
+.bang{margin:0 0 4px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;background:color-mix(in srgb,var(--gc) 10%,transparent);border-radius:8px;padding:8px 10px}
+.bang b{font-size:13px;color:var(--mute);font-weight:500}
+.bang strong{font-size:17px;font-variant-numeric:tabular-nums}
+.bang span{flex-basis:100%;font-size:13px;color:var(--mute)}
+.det .x{align-self:flex-start;font:inherit;font-size:14px;background:none;border:0;color:var(--mute);cursor:pointer;padding:6px 0;min-height:32px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+</style>
+<main class="band" style="padding-top:0">
+  <div class="boards" id="boards"></div>
+  <p class="sub" style="margin-top:18px">點學校可看各科一到三年級的在學人數與實際班級數。部分學校另有 114 學年升學榜單數據（只算該群學生，錄取不等於就讀）。學校名單、在學生數與科別取自教育部統計處「高級中等學校科別資料」114 學年日間部專業群科（不含綜合高中、實用技能學程、進修部、特教與矯正學校）。T1、T2 為口碑判斷，尚未以會考錄取分數校正。</p>
+</main>
+
+<style>
+.def{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.def div{border-top:4px solid var(--c);padding-top:10px}
+.def b{font-family:Outfit,sans-serif;font-size:22px}
+.def p{margin:4px 0 0;color:var(--mute);font-size:15px}
+h3{font-size:20px;margin:0 0 14px}
+</style>
+<section class="band" style="border-top:1px solid var(--line)">
+  <h3>分級規則</h3>
+  <div class="def">
+    <div style="--c:var(--t1)"><b>T1</b><p>該縣市同類別第一志願，例如雄商、大安高工。</p></div>
+    <div style="--c:var(--t2)"><b>T2</b><p>次一級的熱門公立學校，例如三民家商、海青工商。</p></div>
+    <div style="--c:var(--t3)"><b>T3</b><p>其他有該群科的公立學校，國立、市立、縣立視為同等。</p></div>
+    <div style="--c:var(--t4)"><b>T4</b><p>私立學校。</p></div>
+  </div>
+</section>
+
+<script>
+{
+const D=/*__DATA__*/[];
+const TIERS=[["T1","第一志願","--t1"],["T2","次熱門","--t2"],["T3","其他公立","--t3"],["T4","私立","--t4"]];
+const CITIES=["全部",...new Set(D.map(r=>r[0]))];
+const CATS=["工科","商科"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={cat:"商科",city:"全部"};
+try{const s=JSON.parse(localStorage.getItem("tierState")||"null");if(s&&CATS.includes(s.cat)&&CITIES.includes(s.city))st=s}catch(e){}
+const $=id=>document.getElementById(id);
+const key=r=>r[0]+"|"+r[3];
+const B=/*__BANGDAN__*/{};
+const bk=x=>B[x[0]+"|"+x[3]+"|"+x[1]];
+const pct=(a,b)=>(a/b*100).toFixed(1)+"%";
+function bang(x){const b=bk(x);if(!b)return"";
+  if(b.n!=null)return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>國立錄取率 <strong>${pct(b.n,b.g)}</strong>（${b.n}/${b.g} 位畢業生）・台科 ${b.tk}・北科 ${b.bk}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`;
+  return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>${esc(b.s)}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`}
+
+const cell=(n,c)=>`<td><span class="n">${n} 人</span><span class="c">${c} 班</span></td>`;
+function detail(r,cc){
+  const all=D.filter(x=>key(x)===key(r));
+  const tot=all.reduce((a,x)=>a+x[5],0);
+  return `<div class="det" style="--cc:${cc}"><h4>${esc(r[3])}<span>${esc(r[0])}・${all.map(x=>x[1]+" "+x[2]).join("、")}・${all.length>1?"兩群合計":"合計"} ${tot} 人</span></h4>`+
+  all.map(x=>{const ds=x[6].split("、").map(d=>d.slice(0,d.lastIndexOf(" ")));const sum=[0,1,2].map(j=>x[7].reduce((a,v)=>a+v[j],0)),csum=[0,1,2].map(j=>x[8].reduce((a,v)=>a+v[j],0));
+    return `<div class="dg" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>${x[1]==="工科"?"電機與電子群":"商業與管理群"} ${x[5]} 人</b></div>${bang(x)}<div class="scroll"><table class="gt"><thead><tr><th>科別</th><th>一年級</th><th>二年級</th><th>三年級</th></tr></thead><tbody>${
+      ds.map((d,i)=>`<tr><td>${esc(d)}</td>${x[7][i].map((n,j)=>cell(n,x[8][i][j])).join("")}</tr>`).join("")
+    }${ds.length>1?`<tr class="sum"><td>合計</td>${sum.map((n,j)=>cell(n,csum[j])).join("")}</tr>`:""}</tbody></table></div>`}).join("")+
+  `<button class="x" data-close>收起</button></div>`;
+}
+function board(city){
+  const rows=D.filter(r=>r[0]===city&&r[1]===st.cat);
+  const cc=st.cat==="工科"?"var(--eng)":"var(--biz)";
+  return `<article class="board"><div class="bh"><h2>${esc(city)}</h2><span>${esc(st.cat)}・${rows.length} 校・${rows.reduce((a,r)=>a+r[5],0).toLocaleString()} 人</span></div>`+
+  TIERS.map(([t,lab,v])=>{
+    const xs=rows.filter(r=>r[2]===t);
+    const op=xs.find(r=>key(r)===st.open);
+    return `<div class="tier"><div class="tl" style="background:var(${v})">${t}<small>${lab}</small></div><div class="chips">${
+      xs.length?xs.map(r=>`<button class="chip" style="--cc:${cc}" data-k="${esc(key(r))}" aria-expanded="${key(r)===st.open}">${esc(r[3])}<em>${r[5]} 人${r[4]?"・"+esc(r[4]):""}${bk(r)&&bk(r).n!=null?"・國立 "+pct(bk(r).n,bk(r).g):""}</em></button>`).join(""):`<span class="empty">尚未填入</span>`
+    }</div></div>`+(op?detail(op,cc):"")}).join("")+`</article>`;
+}
+function render(){
+  $("cats").innerHTML=CATS.map(c=>`<button class="btn" data-c="${c}" aria-pressed="${c===st.cat}">${c}</button>`).join("");
+  $("cities").innerHTML=CITIES.map(c=>`<button class="btn" data-city="${c}" aria-pressed="${c===st.city}">${c}</button>`).join("");
+  const list=st.city==="全部"?CITIES.slice(1).filter(c=>D.some(r=>r[0]===c&&r[1]===st.cat)):[st.city];
+  $("boards").className="boards"+(list.length===1?" one":"");
+  $("boards").innerHTML=list.map(board).join("");
+  try{localStorage.setItem("tierState",JSON.stringify({cat:st.cat,city:st.city}))}catch(e){}
+}
+$("boards").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){st.open=st.open===c.dataset.k?null:c.dataset.k;render();const n=document.querySelector(`.chip[data-k="${CSS.escape(st.open||"")}"]`);if(n)n.focus();return}if(e.target.closest("[data-close]")){const k=st.open;st.open=null;render();const n=document.querySelector(`.chip[data-k="${CSS.escape(k)}"]`);if(n)n.focus()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;render()}});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.cat=b.dataset.c;st.open=null;render()}});
+$("cities").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.city=b.dataset.city;st.open=null;render()}});
+render();
+}
+</script>
+</body>
+</html>
