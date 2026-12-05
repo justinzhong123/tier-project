@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """升學榜單工具：把各校榜單轉成統一的 rows CSV，再算出該群的錄取指標寫進 data/bangdan/results.csv。
 
-統一格式（work/<學校>.csv）：班級,姓名,錄取學校（可多其他欄，compute 只用這三欄）
+統一格式（work/<學校>.csv）：班級,姓名,錄取學校,錄取系所,管道（後兩欄榜單沒有就留空）
+`compute --write` 寫 results.csv 時，也會寫出不含姓名的明細 data/bangdan/detail/<縣市>_<校名>_<類別>.csv
 
 子指令
   extract-pdf   PDF → rows CSV（需要 `pip install pdfplumber`）
@@ -37,6 +38,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "data/bangdan/results.csv"
+DETAIL_DIR = ROOT / "data/bangdan/detail"
+ROW_FIELDS = ["班級", "姓名", "錄取學校", "錄取系所", "管道"]
 FIELDS = ["縣市", "學校", "類別", "學年", "狀態", "畢業生數", "有錄取學生", "錄取國立", "台科", "北科", "備註", "來源", "查核日期"]
 CLASS_RE = re.compile(r"^[一-鿿]{1,4}三[甲乙丙丁1-9]?$|^[一-鿿]{1,2}三\d$|^三[一-鿿]{1,3}$")
 SCHOOL_RE = re.compile(r"(大學|學院|專科學校|警察|軍.*學校|學校)$")
@@ -50,8 +53,8 @@ def write_rows(rows, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["班級", "姓名", "錄取學校"])
-        w.writerows(rows)
+        w.writerow(ROW_FIELDS)
+        w.writerows([(list(r) + ["", ""])[:5] for r in rows])
     print(f"{len(rows)} 筆 → {out}")
 
 
@@ -76,11 +79,56 @@ def tokens_to_records(tokens):
     return recs
 
 
+def header_map(header):
+    """表頭 → {統一欄名: 欄位索引}。認不出班級和錄取學校就回 None。"""
+    m = {}
+    for i, h in enumerate(header):
+        h = re.sub(r"\s", "", h or "")
+        if not h:
+            continue
+        if "班級" in h:
+            m.setdefault("班級", i)
+        elif "姓名" in h:
+            m.setdefault("姓名", i)
+        elif "學校" in h and "國中" not in h:
+            m.setdefault("錄取學校", i)
+        elif "系" in h or "學程" in h:
+            m.setdefault("錄取系所", i)
+        elif "管道" in h or "方式" in h or "入學" in h:
+            m.setdefault("管道", i)
+    return m if "班級" in m and "錄取學校" in m else None
+
+
+def pdf_tables(pdf):
+    """表格模式：PDF 本身有格線時最準。找不到含「班級」「學校」的表頭就回 None。"""
+    m, recs = None, []
+    for page in pdf.pages:
+        for t in page.extract_tables():
+            for r in t:
+                hm = header_map(r)
+                if hm:
+                    m = hm
+                    continue
+                if not m:
+                    continue
+                cell = lambda k: re.sub(r"\s", "", r[m[k]] or "") if k in m and m[k] < len(r) else ""
+                if cell("班級"):
+                    recs.append([cell(k) for k in ROW_FIELDS])
+    return recs if m else None
+
+
 def cmd_extract_pdf(a):
     try:
         import pdfplumber
     except ImportError:
         sys.exit("需要 pdfplumber：pip install pdfplumber")
+    with pdfplumber.open(a.pdf) as pdf:
+        recs = None if a.tokens else pdf_tables(pdf)
+    if recs is not None:
+        miss = sum(1 for r in recs if not r[2])
+        print(f"表格模式：{len(recs)} 筆" + (f"，{miss} 筆沒有錄取學校" if miss else ""), file=sys.stderr)
+        return write_rows(recs, a.out)
+    print("找不到表格，改用逐字切分（沒有系所欄）", file=sys.stderr)
     tokens = []
     with pdfplumber.open(a.pdf) as pdf:
         for page in pdf.pages:
@@ -184,11 +232,30 @@ def upsert(row):
     print(f"已寫入 {RESULTS.relative_to(ROOT)}")
 
 
+def write_detail(a, sel, c_cls, c_name, c_sch, c_dept, c_ch):
+    """不含姓名的逐筆明細；學生編號是流水號，同班同（遮罩）姓名同一號。"""
+    ids, out = {}, []
+    for r in sel:
+        k = (r[c_cls].strip(), re.sub(r"\s", "", r[c_name] or ""))
+        sid = ids.setdefault(k, len(ids) + 1)
+        g = lambda c: (r.get(c) or "").strip() if c else ""
+        out.append([sid, k[0], r[c_sch].strip(), g(c_dept), g(c_ch)])
+    p = DETAIL_DIR / f"{a.county}_{a.school}_{a.category}.csv"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["學生編號", "班級", "錄取學校", "錄取系所", "管道"])
+        w.writerows(out)
+    print(f"明細 {len(out)} 筆 → {p.relative_to(ROOT)}")
+
+
 def cmd_compute(a):
     with open(a.rows, encoding="utf-8") as f:
         rd = csv.DictReader(f)
         cols = rd.fieldnames
         c_cls, c_name, c_sch = a.class_col or cols[0], a.name_col or cols[1], a.school_col or cols[2]
+        c_dept = a.dept_col or ("錄取系所" if "錄取系所" in cols else None)
+        c_ch = a.channel_col or ("管道" if "管道" in cols else None)
         rows = [r for r in rd]
     rx = re.compile(a.class_regex)
     sel = [r for r in rows if rx.search(re.sub(r"\s", "", r[c_cls] or "")) and (r[c_sch] or "").strip()]
@@ -215,6 +282,7 @@ def cmd_compute(a):
         note = a.note or ""
         if no_school:
             note = (note + "；" if note else "") + f"{no_school} 筆解析不到錄取學校，數字可能略低"
+        write_detail(a, sel, c_cls, c_name, c_sch, c_dept, c_ch)
         upsert({"縣市": a.county, "學校": a.school, "類別": a.category, "學年": a.year, "狀態": "完整",
                 "畢業生數": g, "有錄取學生": len(stu), "錄取國立": nat, "台科": tk, "北科": bk,
                 "備註": note, "來源": a.source or "", "查核日期": dt.date.today().isoformat()})
@@ -233,6 +301,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("extract-pdf"); p.add_argument("pdf"); p.add_argument("-o", "--out", required=True)
+    p.add_argument("--tokens", action="store_true", help="不試表格模式，直接逐字切分")
     p.set_defaults(f=cmd_extract_pdf)
     p = sp.add_parser("extract-html"); p.add_argument("src", help="網址或本機 .html"); p.add_argument("-o", "--out", required=True)
     p.set_defaults(f=cmd_extract_html)
@@ -244,6 +313,7 @@ def main():
             p.add_argument("rows")
             p.add_argument("--class-regex", required=True)
             p.add_argument("--class-col"); p.add_argument("--name-col"); p.add_argument("--school-col")
+            p.add_argument("--dept-col"); p.add_argument("--channel-col")
         else:
             p.add_argument("--state", required=True, choices=["不完整", "部分", "無名單", "沒找到"])
         p.add_argument("--county", required=True); p.add_argument("--school", required=True)
