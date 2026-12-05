@@ -41,7 +41,7 @@ python3 scripts/build_site.py
    要找**全校總榜**（各管道合併）。只有繁星、技優之類單一管道的，算「不完整」。
 2. **判斷類型並抽取**成 `work/<校名>.csv`（欄位：班級,姓名,錄取學校,錄取系所,管道）：
    - PDF：`python3 scripts/bangdan.py extract-pdf <檔> -o work/x.csv`，看 stderr 有沒有「沒解析到錄取學校」。
-   - 網頁表格：`extract-html <網址>`，再挑出三欄。
+   - 網頁表格：`extract-html <網址>`，再挑出五欄。
    - 公開 Google 試算表：`extract-gsheet <網址> --sheet <分頁名>`。注意有的學校把國立和私立分在不同分頁，要合併。
    - 圖片、海報：不要硬讀，記成「無名單」並寫備註。
 3. **確認班級代號**：先列出 CSV 裡所有班級，對照 `schools_114.json` 這校這群有哪些科，寫出 `--class-regex`。
