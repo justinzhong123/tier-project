@@ -20,7 +20,9 @@
 
 指標定義（與網頁一致）
   - 只算班級符合 --class-regex 的學生；同一班同一（遮罩後）姓名視為同一人，錄取多校只算一次。
-  - 錄取國立：錄取學校以「國立」開頭，或含「市立」（例如臺北市立大學）。
+  - 錄取國立：錄取學校以「國立」開頭、含「市立」（例如臺北市立大學），或是沒寫「國立」的國立學校（NATIONAL 名單）。
+    軍校（軍官學校、航空技術學院、國防大學等）不算國立。
+  - 榜單只列國立／公立的學校用 `compute --only-national`：狀態記「只列國立」，「有錄取學生」留空，明細照存。
   - 國立錄取率 = 錄取國立的學生數 ÷ 該群上學年畢業生數（教育部資料）。
   - 台科、北科：錄取「人次」，同一人錄兩系算兩次。
   - 錄取 ≠ 就讀。
@@ -44,6 +46,24 @@ FIELDS = ["縣市", "學校", "類別", "學年", "狀態", "畢業生數", "有
 CLASS_RE = re.compile(r"^[一-鿿]{1,4}三[甲乙丙丁1-9]?$|^[一-鿿]{1,2}三\d$|^三[一-鿿]{1,3}$")
 SCHOOL_RE = re.compile(r"(大學|學院|專科學校|警察|軍.*學校|學校)$")
 NAT_RE = re.compile(r"^國立|市立")
+MIL_RE = re.compile(r"軍|航空技術學院|國防|憲兵")
+# 榜單上常省略「國立」的國立大學、科大（比對時去掉「國立」並把「台」換成「臺」）
+NATIONAL = set("""
+臺灣大學 臺灣師範大學 政治大學 清華大學 陽明交通大學 成功大學 中興大學 中央大學 中山大學 中正大學
+臺北大學 嘉義大學 高雄大學 東華大學 暨南國際大學 宜蘭大學 聯合大學 臺東大學 金門大學 屏東大學
+彰化師範大學 高雄師範大學 臺北教育大學 臺中教育大學 臺南大學 臺北藝術大學 臺灣藝術大學 臺南藝術大學
+臺灣體育運動大學 體育大學 臺北護理健康大學 臺灣海洋大學 臺中科技大學
+臺灣科技大學 臺北科技大學 雲林科技大學 屏東科技大學 高雄科技大學 虎尾科技大學 勤益科技大學
+澎湖科技大學 高雄餐旅大學 臺北商業大學 臺南護理專科學校 臺東專科學校 臺灣戲曲學院
+""".split())
+
+
+def is_national(name):
+    name = re.sub(r"\s", "", name or "")
+    if MIL_RE.search(name):
+        return False
+    return bool(NAT_RE.search(name)) or name.removeprefix("國立").replace("台", "臺") in NATIONAL
+
 TK_RE = re.compile(r"(臺|台)灣科技大學")
 BK_RE = re.compile(r"(臺|台)北科技大學")
 
@@ -218,7 +238,8 @@ def graduates(county, school, category):
     return None
 
 
-def upsert(row):
+def upsert(row, results=None):
+    RESULTS = Path(results).resolve() if results else globals()["RESULTS"]
     rows = []
     if RESULTS.exists():
         with RESULTS.open(encoding="utf-8") as f:
@@ -229,7 +250,7 @@ def upsert(row):
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
-    print(f"已寫入 {RESULTS.relative_to(ROOT)}")
+    print(f"已寫入 {RESULTS}")
 
 
 def write_detail(a, sel, c_cls, c_name, c_sch, c_dept, c_ch):
@@ -264,7 +285,7 @@ def cmd_compute(a):
     for r in sel:
         k = (r[c_cls].strip(), re.sub(r"\s", "", r[c_name] or ""))
         s = stu.setdefault(k, {"nat": False})
-        if NAT_RE.search(r[c_sch]):
+        if is_national(r[c_sch]):
             s["nat"] = True
     tk = sum(1 for r in sel if TK_RE.search(r[c_sch]))
     bk = sum(1 for r in sel if BK_RE.search(r[c_sch]))
@@ -283,9 +304,12 @@ def cmd_compute(a):
         if no_school:
             note = (note + "；" if note else "") + f"{no_school} 筆解析不到錄取學校，數字可能略低"
         write_detail(a, sel, c_cls, c_name, c_sch, c_dept, c_ch)
-        upsert({"縣市": a.county, "學校": a.school, "類別": a.category, "學年": a.year, "狀態": "完整",
-                "畢業生數": g, "有錄取學生": len(stu), "錄取國立": nat, "台科": tk, "北科": bk,
-                "備註": note, "來源": a.source or "", "查核日期": dt.date.today().isoformat()})
+        if a.only_national:
+            note = (note + "；" if note else "") + "榜單只列國立／公立，沒有私立錄取"
+        upsert({"縣市": a.county, "學校": a.school, "類別": a.category, "學年": a.year,
+                "狀態": "只列國立" if a.only_national else "完整",
+                "畢業生數": g, "有錄取學生": "" if a.only_national else len(stu), "錄取國立": nat, "台科": tk, "北科": bk,
+                "備註": note, "來源": a.source or "", "查核日期": dt.date.today().isoformat()}, a.results)
 
 
 def cmd_status(a):
@@ -294,7 +318,14 @@ def cmd_status(a):
            "台科": "", "北科": "", "備註": a.note or "", "來源": a.source or "", "查核日期": dt.date.today().isoformat()}
     print(json.dumps(row, ensure_ascii=False))
     if a.write:
-        upsert(row)
+        upsert(row, a.results)
+
+
+def cmd_merge(a):
+    for f in a.files:
+        with open(f, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                upsert({k: r.get(k, "") for k in FIELDS})
 
 
 def main():
@@ -307,6 +338,8 @@ def main():
     p.set_defaults(f=cmd_extract_html)
     p = sp.add_parser("extract-gsheet"); p.add_argument("url"); p.add_argument("--sheet", required=True)
     p.add_argument("-o", "--out", required=True); p.set_defaults(f=cmd_extract_gsheet)
+    p = sp.add_parser("merge", help="把平行作業的結果檔併回 results.csv"); p.add_argument("files", nargs="+")
+    p.set_defaults(f=cmd_merge)
     for name, f in (("compute", cmd_compute), ("status", cmd_status)):
         p = sp.add_parser(name)
         if name == "compute":
@@ -314,12 +347,14 @@ def main():
             p.add_argument("--class-regex", required=True)
             p.add_argument("--class-col"); p.add_argument("--name-col"); p.add_argument("--school-col")
             p.add_argument("--dept-col"); p.add_argument("--channel-col")
+            p.add_argument("--only-national", action="store_true", help="榜單只列國立／公立：狀態記「只列國立」")
         else:
             p.add_argument("--state", required=True, choices=["不完整", "部分", "無名單", "沒找到"])
         p.add_argument("--county", required=True); p.add_argument("--school", required=True)
         p.add_argument("--category", required=True, choices=["工科", "商科"])
         p.add_argument("--year", type=int, default=114); p.add_argument("--graduates", type=int)
         p.add_argument("--source"); p.add_argument("--note"); p.add_argument("--write", action="store_true")
+        p.add_argument("--results", help="寫到另一個結果檔（平行作業用，之後用 merge 併回）")
         p.set_defaults(f=f)
     a = ap.parse_args()
     a.f(a)

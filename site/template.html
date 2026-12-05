@@ -127,7 +127,7 @@ const B=/*__BANGDAN__*/{};
 const bk=x=>B[x[0]+"|"+x[3]+"|"+x[1]];
 const pct=(a,b)=>(a/b*100).toFixed(1)+"%";
 function bang(x){const b=bk(x);if(!b)return"";
-  if(b.n!=null)return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>國立錄取率 <strong>${pct(b.n,b.g)}</strong>（${b.n}/${b.g} 位畢業生）・台科 ${b.tk}・北科 ${b.bk}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`;
+  if(b.n!=null)return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>國立錄取率 <strong>${pct(b.n,b.g)}</strong>（${b.n}/${b.g} 位畢業生）・台科 ${b.tk}・北科 ${b.bk}${b.s==="只列國立"?"（學校只公布錄取國立的名單）":""}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`;
   return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>${esc(b.s)}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`}
 
 const cell=(n,c)=>`<td><span class="n">${n} 人</span><span class="c">${c} 班</span></td>`;

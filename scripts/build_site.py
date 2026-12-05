@@ -54,11 +54,11 @@ def bangdan(path):
             years[k] = y
             item = {"s": r["狀態"]}
             g, n = to_int(r["畢業生數"]), to_int(r["錄取國立"])
-            if r["狀態"] == "完整" and g and n is not None:
+            if r["狀態"] in ("完整", "只列國立") and g and n is not None:
                 item.update(g=g, n=n, tk=to_int(r["台科"]) or 0, bk=to_int(r["北科"]) or 0)
             note = r["備註"].strip()
             # 完整榜單的一般說明不上網頁，只有提醒數字可能失真的才顯示
-            if note and (r["狀態"] != "完整" or "略低" in note or "可能" in note):
+            if note and (r["狀態"] not in ("完整", "只列國立") or "略低" in note or "可能" in note):
                 item["note"] = note
             out[k] = item
     return out
