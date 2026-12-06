@@ -105,6 +105,8 @@ python3 scripts/build_site.py
   https://shirley.tw/114y-enroll-top-ut/ （全校台科、北科人數，不分群）。
 
 ## 線上版本
+- **GitHub（公開）**：https://github.com/justinzhong123/tier-project
+- **網頁（GitHub Pages）**：https://justinzhong123.github.io/tier-project/ ——推送到 master 且 `site/` 有變動時自動部署（`.github/workflows/pages.yml`）。剛建立時部署偶爾回「Deployment failed, try again later」，重跑一次即可。
 - 試算表（claude.ai）：https://claude.ai/artifact/LgBXMDdqcW4qGeYdRF1bPD
 - 網頁（claude.ai）：https://claude.ai/artifact/TbugPpeAiKtEqz9EvstEtJ
 這兩個是 claude.ai 上的 artifact，Claude Code 不能直接更新。本專案的正式資料以 repo 為準；
