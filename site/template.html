@@ -92,7 +92,7 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margi
 </style>
 <main class="band" style="padding-top:0">
   <div class="boards" id="boards"></div>
-  <p class="sub" style="margin-top:18px">點學校可看各科一到三年級的在學人數與實際班級數。部分學校另有 114 學年升學榜單數據（只算該群學生，錄取不等於就讀）。學校名單、在學生數與科別取自教育部統計處「高級中等學校科別資料」114 學年日間部專業群科（不含綜合高中、實用技能學程、進修部、特教與矯正學校）。T1、T2 為口碑判斷，尚未以會考錄取分數校正。</p>
+  <p class="sub" style="margin-top:18px">點學校可看各科一到三年級的在學人數與實際班級數。部分學校另有 114 學年升學榜單數據（只算該群學生，錄取不等於就讀）。國立錄取率的分母是該群上屆三年級人數（高三那年 9 月底的在學人數），之後轉學、休學的學生仍算在分母裡，所以數字偏保守，實際比例可能略高。學校名單、在學生數與科別取自教育部統計處「高級中等學校科別資料」114 學年日間部專業群科（不含綜合高中、實用技能學程、進修部、特教與矯正學校）。T1、T2 為口碑判斷，尚未以會考錄取分數校正。</p>
 </main>
 
 <style>
@@ -127,7 +127,7 @@ const B=/*__BANGDAN__*/{};
 const bk=x=>B[x[0]+"|"+x[3]+"|"+x[1]];
 const pct=(a,b)=>(a/b*100).toFixed(1)+"%";
 function bang(x){const b=bk(x);if(!b)return"";
-  if(b.n!=null)return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>國立錄取率 <strong>${pct(b.n,b.g)}</strong>（${b.n}/${b.g}，分母為上屆三年級人數）・台科 ${b.tk}・北科 ${b.bk}${b.s==="只列國立"?"（學校只公布錄取國立的名單）":""}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`;
+  if(b.n!=null)return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>國立錄取率 <strong>${pct(b.n,b.g)}</strong>（${b.n}/${b.g}，分母為上屆三年級人數，偏保守）・台科 ${b.tk}・北科 ${b.bk}${b.s==="只列國立"?"（學校只公布錄取國立的名單）":""}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`;
   return `<p class="bang" style="--gc:${x[1]==="工科"?"var(--eng)":"var(--biz)"}"><b>114 升學榜單</b>${esc(b.s)}${b.note?`<span>${esc(b.note)}</span>`:""}</p>`}
 
 const cell=(n,c)=>`<td><span class="n">${n} 人</span><span class="c">${c} 班</span></td>`;
