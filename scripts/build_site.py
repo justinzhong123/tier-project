@@ -53,7 +53,7 @@ def bangdan(path):
                 continue
             years[k] = y
             item = {"s": r["狀態"]}
-            g, n = to_int(r["畢業生數"]), to_int(r["錄取國立"])
+            g, n = to_int(r["上屆三年級"]), to_int(r["錄取國立"])
             if r["狀態"] in ("完整", "只列國立") and g and n is not None:
                 item.update(g=g, n=n, tk=to_int(r["台科"]) or 0, bk=to_int(r["北科"]) or 0)
             note = r["備註"].strip()

@@ -12,6 +12,7 @@
    "students": 1092,
    "grade1_classes": 10,
    "graduates_prev_year": 332,
+   "seniors_prev_year": 365,
    "note": "",
    "departments": [
     {
@@ -91,6 +92,7 @@
    "students": 1492,
    "grade1_classes": 15,
    "graduates_prev_year": 350,
+   "seniors_prev_year": 526,
    "note": "",
    "departments": [
     {
@@ -170,6 +172,7 @@
    "students": 687,
    "grade1_classes": 6,
    "graduates_prev_year": 259,
+   "seniors_prev_year": 256,
    "note": "",
    "departments": [
     {
@@ -223,6 +226,7 @@
    "students": 623,
    "grade1_classes": 6,
    "graduates_prev_year": 169,
+   "seniors_prev_year": 197,
    "note": "",
    "departments": [
     {
@@ -276,6 +280,7 @@
    "students": 496,
    "grade1_classes": 5,
    "graduates_prev_year": 123,
+   "seniors_prev_year": 157,
    "note": "",
    "departments": [
     {
@@ -329,6 +334,7 @@
    "students": 205,
    "grade1_classes": 2,
    "graduates_prev_year": 26,
+   "seniors_prev_year": 29,
    "note": "",
    "departments": [
     {
@@ -369,6 +375,7 @@
    "students": 152,
    "grade1_classes": 1,
    "graduates_prev_year": 23,
+   "seniors_prev_year": 27,
    "note": "",
    "departments": [
     {
@@ -396,6 +403,7 @@
    "students": 34,
    "grade1_classes": 1,
    "graduates_prev_year": 11,
+   "seniors_prev_year": 12,
    "note": "",
    "departments": [
     {
@@ -423,6 +431,7 @@
    "students": 30,
    "grade1_classes": 0,
    "graduates_prev_year": 16,
+   "seniors_prev_year": 19,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -450,6 +459,7 @@
    "students": 1224,
    "grade1_classes": 13,
    "graduates_prev_year": 353,
+   "seniors_prev_year": 471,
    "note": "",
    "departments": [
     {
@@ -516,6 +526,7 @@
    "students": 957,
    "grade1_classes": 10,
    "graduates_prev_year": 281,
+   "seniors_prev_year": 324,
    "note": "",
    "departments": [
     {
@@ -582,6 +593,7 @@
    "students": 193,
    "grade1_classes": 2,
    "graduates_prev_year": 27,
+   "seniors_prev_year": 32,
    "note": "",
    "departments": [
     {
@@ -609,6 +621,7 @@
    "students": 148,
    "grade1_classes": 2,
    "graduates_prev_year": 39,
+   "seniors_prev_year": 39,
    "note": "",
    "departments": [
     {
@@ -636,6 +649,7 @@
    "students": 100,
    "grade1_classes": 1,
    "graduates_prev_year": 34,
+   "seniors_prev_year": 40,
    "note": "",
    "departments": [
     {
@@ -663,6 +677,7 @@
    "students": 97,
    "grade1_classes": 1,
    "graduates_prev_year": 30,
+   "seniors_prev_year": 33,
    "note": "",
    "departments": [
     {
@@ -690,6 +705,7 @@
    "students": 84,
    "grade1_classes": 1,
    "graduates_prev_year": 28,
+   "seniors_prev_year": 29,
    "note": "",
    "departments": [
     {
@@ -717,6 +733,7 @@
    "students": 68,
    "grade1_classes": 1,
    "graduates_prev_year": 41,
+   "seniors_prev_year": 49,
    "note": "",
    "departments": [
     {
@@ -744,6 +761,7 @@
    "students": 13,
    "grade1_classes": 0,
    "graduates_prev_year": 9,
+   "seniors_prev_year": 12,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -771,6 +789,7 @@
    "students": 541,
    "grade1_classes": 5,
    "graduates_prev_year": 146,
+   "seniors_prev_year": 181,
    "note": "",
    "departments": [
     {
@@ -811,6 +830,7 @@
    "students": 601,
    "grade1_classes": 7,
    "graduates_prev_year": 109,
+   "seniors_prev_year": 182,
    "note": "",
    "departments": [
     {
@@ -877,6 +897,7 @@
    "students": 404,
    "grade1_classes": 4,
    "graduates_prev_year": 104,
+   "seniors_prev_year": 119,
    "note": "",
    "departments": [
     {
@@ -917,6 +938,7 @@
    "students": 300,
    "grade1_classes": 3,
    "graduates_prev_year": 63,
+   "seniors_prev_year": 90,
    "note": "",
    "departments": [
     {
@@ -944,6 +966,7 @@
    "students": 171,
    "grade1_classes": 3,
    "graduates_prev_year": 52,
+   "seniors_prev_year": 64,
    "note": "",
    "departments": [
     {
@@ -997,6 +1020,7 @@
    "students": 148,
    "grade1_classes": 2,
    "graduates_prev_year": 45,
+   "seniors_prev_year": 50,
    "note": "",
    "departments": [
     {
@@ -1024,6 +1048,7 @@
    "students": 866,
    "grade1_classes": 4,
    "graduates_prev_year": 255,
+   "seniors_prev_year": 334,
    "note": "",
    "departments": [
     {
@@ -1051,6 +1076,7 @@
    "students": 244,
    "grade1_classes": 2,
    "graduates_prev_year": 0,
+   "seniors_prev_year": 0,
    "note": "",
    "departments": [
     {
@@ -1078,6 +1104,7 @@
    "students": 228,
    "grade1_classes": 2,
    "graduates_prev_year": 58,
+   "seniors_prev_year": 70,
    "note": "",
    "departments": [
     {
@@ -1118,6 +1145,7 @@
    "students": 193,
    "grade1_classes": 3,
    "graduates_prev_year": 35,
+   "seniors_prev_year": 38,
    "note": "",
    "departments": [
     {
@@ -1158,6 +1186,7 @@
    "students": 163,
    "grade1_classes": 2,
    "graduates_prev_year": 46,
+   "seniors_prev_year": 49,
    "note": "",
    "departments": [
     {
@@ -1198,6 +1227,7 @@
    "students": 23,
    "grade1_classes": 0,
    "graduates_prev_year": 19,
+   "seniors_prev_year": 29,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -1225,6 +1255,7 @@
    "students": 614,
    "grade1_classes": 6,
    "graduates_prev_year": 171,
+   "seniors_prev_year": 200,
    "note": "",
    "departments": [
     {
@@ -1278,6 +1309,7 @@
    "students": 411,
    "grade1_classes": 5,
    "graduates_prev_year": 121,
+   "seniors_prev_year": 157,
    "note": "",
    "departments": [
     {
@@ -1331,6 +1363,7 @@
    "students": 343,
    "grade1_classes": 3,
    "graduates_prev_year": 109,
+   "seniors_prev_year": 129,
    "note": "",
    "departments": [
     {
@@ -1358,6 +1391,7 @@
    "students": 214,
    "grade1_classes": 2,
    "graduates_prev_year": 61,
+   "seniors_prev_year": 66,
    "note": "",
    "departments": [
     {
@@ -1385,6 +1419,7 @@
    "students": 536,
    "grade1_classes": 2,
    "graduates_prev_year": 53,
+   "seniors_prev_year": 75,
    "note": "",
    "departments": [
     {
@@ -1412,6 +1447,7 @@
    "students": 371,
    "grade1_classes": 2,
    "graduates_prev_year": 182,
+   "seniors_prev_year": 189,
    "note": "",
    "departments": [
     {
@@ -1465,6 +1501,7 @@
    "students": 223,
    "grade1_classes": 2,
    "graduates_prev_year": 78,
+   "seniors_prev_year": 82,
    "note": "",
    "departments": [
     {
@@ -1505,6 +1542,7 @@
    "students": 180,
    "grade1_classes": 1,
    "graduates_prev_year": 40,
+   "seniors_prev_year": 44,
    "note": "",
    "departments": [
     {
@@ -1532,6 +1570,7 @@
    "students": 131,
    "grade1_classes": 3,
    "graduates_prev_year": 18,
+   "seniors_prev_year": 20,
    "note": "",
    "departments": [
     {
@@ -1572,6 +1611,7 @@
    "students": 118,
    "grade1_classes": 1,
    "graduates_prev_year": 26,
+   "seniors_prev_year": 36,
    "note": "",
    "departments": [
     {
@@ -1599,6 +1639,7 @@
    "students": 76,
    "grade1_classes": 1,
    "graduates_prev_year": 28,
+   "seniors_prev_year": 32,
    "note": "",
    "departments": [
     {
@@ -1626,6 +1667,7 @@
    "students": 49,
    "grade1_classes": 1,
    "graduates_prev_year": 24,
+   "seniors_prev_year": 24,
    "note": "",
    "departments": [
     {
@@ -1653,6 +1695,7 @@
    "students": 335,
    "grade1_classes": 4,
    "graduates_prev_year": 82,
+   "seniors_prev_year": 107,
    "note": "",
    "departments": [
     {
@@ -1706,6 +1749,7 @@
    "students": 69,
    "grade1_classes": 2,
    "graduates_prev_year": 25,
+   "seniors_prev_year": 33,
    "note": "",
    "departments": [
     {
@@ -1733,6 +1777,7 @@
    "students": 219,
    "grade1_classes": 1,
    "graduates_prev_year": 64,
+   "seniors_prev_year": 76,
    "note": "",
    "departments": [
     {
@@ -1760,6 +1805,7 @@
    "students": 318,
    "grade1_classes": 7,
    "graduates_prev_year": 119,
+   "seniors_prev_year": 135,
    "note": "",
    "departments": [
     {
@@ -1826,6 +1872,7 @@
    "students": 68,
    "grade1_classes": 1,
    "graduates_prev_year": 7,
+   "seniors_prev_year": 19,
    "note": "",
    "departments": [
     {
@@ -1853,6 +1900,7 @@
    "students": 183,
    "grade1_classes": 2,
    "graduates_prev_year": 78,
+   "seniors_prev_year": 84,
    "note": "",
    "departments": [
     {
@@ -1893,6 +1941,7 @@
    "students": 20,
    "grade1_classes": 0,
    "graduates_prev_year": 20,
+   "seniors_prev_year": 20,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -1920,6 +1969,7 @@
    "students": 445,
    "grade1_classes": 4,
    "graduates_prev_year": 118,
+   "seniors_prev_year": 141,
    "note": "",
    "departments": [
     {
@@ -1960,6 +2010,7 @@
    "students": 317,
    "grade1_classes": 3,
    "graduates_prev_year": 79,
+   "seniors_prev_year": 105,
    "note": "",
    "departments": [
     {
@@ -2000,6 +2051,7 @@
    "students": 215,
    "grade1_classes": 2,
    "graduates_prev_year": 74,
+   "seniors_prev_year": 78,
    "note": "",
    "departments": [
     {
@@ -2040,6 +2092,7 @@
    "students": 684,
    "grade1_classes": 5,
    "graduates_prev_year": 152,
+   "seniors_prev_year": 200,
    "note": "",
    "departments": [
     {
@@ -2093,6 +2146,7 @@
    "students": 540,
    "grade1_classes": 4,
    "graduates_prev_year": 171,
+   "seniors_prev_year": 176,
    "note": "",
    "departments": [
     {
@@ -2133,6 +2187,7 @@
    "students": 402,
    "grade1_classes": 2,
    "graduates_prev_year": 36,
+   "seniors_prev_year": 51,
    "note": "",
    "departments": [
     {
@@ -2160,6 +2215,7 @@
    "students": 340,
    "grade1_classes": 2,
    "graduates_prev_year": 41,
+   "seniors_prev_year": 43,
    "note": "",
    "departments": [
     {
@@ -2200,6 +2256,7 @@
    "students": 295,
    "grade1_classes": 1,
    "graduates_prev_year": 28,
+   "seniors_prev_year": 34,
    "note": "",
    "departments": [
     {
@@ -2227,6 +2284,7 @@
    "students": 280,
    "grade1_classes": 2,
    "graduates_prev_year": 81,
+   "seniors_prev_year": 87,
    "note": "",
    "departments": [
     {
@@ -2254,6 +2312,7 @@
    "students": 202,
    "grade1_classes": 2,
    "graduates_prev_year": 74,
+   "seniors_prev_year": 77,
    "note": "",
    "departments": [
     {
@@ -2281,6 +2340,7 @@
    "students": 155,
    "grade1_classes": 1,
    "graduates_prev_year": 45,
+   "seniors_prev_year": 46,
    "note": "",
    "departments": [
     {
@@ -2321,6 +2381,7 @@
    "students": 140,
    "grade1_classes": 0,
    "graduates_prev_year": 0,
+   "seniors_prev_year": 0,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -2348,6 +2409,7 @@
    "students": 120,
    "grade1_classes": 1,
    "graduates_prev_year": 44,
+   "seniors_prev_year": 45,
    "note": "",
    "departments": [
     {
@@ -2375,6 +2437,7 @@
    "students": 39,
    "grade1_classes": 1,
    "graduates_prev_year": 57,
+   "seniors_prev_year": 58,
    "note": "",
    "departments": [
     {
@@ -2402,6 +2465,7 @@
    "students": 29,
    "grade1_classes": 1,
    "graduates_prev_year": 12,
+   "seniors_prev_year": 13,
    "note": "",
    "departments": [
     {
@@ -2429,6 +2493,7 @@
    "students": 1298,
    "grade1_classes": 12,
    "graduates_prev_year": 369,
+   "seniors_prev_year": 428,
    "note": "",
    "departments": [
     {
@@ -2482,6 +2547,7 @@
    "students": 435,
    "grade1_classes": 4,
    "graduates_prev_year": 133,
+   "seniors_prev_year": 139,
    "note": "",
    "departments": [
     {
@@ -2522,6 +2588,7 @@
    "students": 207,
    "grade1_classes": 2,
    "graduates_prev_year": 58,
+   "seniors_prev_year": 74,
    "note": "",
    "departments": [
     {
@@ -2549,6 +2616,7 @@
    "students": 671,
    "grade1_classes": 4,
    "graduates_prev_year": 238,
+   "seniors_prev_year": 251,
    "note": "",
    "departments": [
     {
@@ -2615,6 +2683,7 @@
    "students": 560,
    "grade1_classes": 6,
    "graduates_prev_year": 222,
+   "seniors_prev_year": 228,
    "note": "",
    "departments": [
     {
@@ -2668,6 +2737,7 @@
    "students": 548,
    "grade1_classes": 4,
    "graduates_prev_year": 157,
+   "seniors_prev_year": 168,
    "note": "",
    "departments": [
     {
@@ -2721,6 +2791,7 @@
    "students": 299,
    "grade1_classes": 3,
    "graduates_prev_year": 48,
+   "seniors_prev_year": 71,
    "note": "",
    "departments": [
     {
@@ -2748,6 +2819,7 @@
    "students": 206,
    "grade1_classes": 2,
    "graduates_prev_year": 50,
+   "seniors_prev_year": 75,
    "note": "",
    "departments": [
     {
@@ -2788,6 +2860,7 @@
    "students": 182,
    "grade1_classes": 1,
    "graduates_prev_year": 58,
+   "seniors_prev_year": 86,
    "note": "",
    "departments": [
     {
@@ -2828,6 +2901,7 @@
    "students": 127,
    "grade1_classes": 2,
    "graduates_prev_year": 9,
+   "seniors_prev_year": 11,
    "note": "",
    "departments": [
     {
@@ -2855,6 +2929,7 @@
    "students": 12,
    "grade1_classes": 1,
    "graduates_prev_year": 7,
+   "seniors_prev_year": 7,
    "note": "",
    "departments": [
     {
@@ -2882,6 +2957,7 @@
    "students": 452,
    "grade1_classes": 4,
    "graduates_prev_year": 135,
+   "seniors_prev_year": 144,
    "note": "",
    "departments": [
     {
@@ -2922,6 +2998,7 @@
    "students": 565,
    "grade1_classes": 3,
    "graduates_prev_year": 113,
+   "seniors_prev_year": 148,
    "note": "",
    "departments": [
     {
@@ -2975,6 +3052,7 @@
    "students": 282,
    "grade1_classes": 2,
    "graduates_prev_year": 93,
+   "seniors_prev_year": 100,
    "note": "",
    "departments": [
     {
@@ -3002,6 +3080,7 @@
    "students": 614,
    "grade1_classes": 7,
    "graduates_prev_year": 153,
+   "seniors_prev_year": 173,
    "note": "",
    "departments": [
     {
@@ -3055,6 +3134,7 @@
    "students": 226,
    "grade1_classes": 2,
    "graduates_prev_year": 66,
+   "seniors_prev_year": 72,
    "note": "",
    "departments": [
     {
@@ -3082,6 +3162,7 @@
    "students": 403,
    "grade1_classes": 3,
    "graduates_prev_year": 126,
+   "seniors_prev_year": 139,
    "note": "",
    "departments": [
     {
@@ -3109,6 +3190,7 @@
    "students": 258,
    "grade1_classes": 1,
    "graduates_prev_year": 98,
+   "seniors_prev_year": 126,
    "note": "",
    "departments": [
     {
@@ -3136,6 +3218,7 @@
    "students": 131,
    "grade1_classes": 1,
    "graduates_prev_year": 45,
+   "seniors_prev_year": 48,
    "note": "",
    "departments": [
     {
@@ -3163,6 +3246,7 @@
    "students": 112,
    "grade1_classes": 1,
    "graduates_prev_year": 42,
+   "seniors_prev_year": 42,
    "note": "",
    "departments": [
     {
@@ -3190,6 +3274,7 @@
    "students": 535,
    "grade1_classes": 5,
    "graduates_prev_year": 174,
+   "seniors_prev_year": 196,
    "note": "",
    "departments": [
     {
@@ -3243,6 +3328,7 @@
    "students": 423,
    "grade1_classes": 3,
    "graduates_prev_year": 138,
+   "seniors_prev_year": 141,
    "note": "",
    "departments": [
     {
@@ -3270,6 +3356,7 @@
    "students": 118,
    "grade1_classes": 1,
    "graduates_prev_year": 0,
+   "seniors_prev_year": 0,
    "note": "",
    "departments": [
     {
@@ -3297,6 +3384,7 @@
    "students": 228,
    "grade1_classes": 2,
    "graduates_prev_year": 68,
+   "seniors_prev_year": 70,
    "note": "",
    "departments": [
     {
@@ -3324,6 +3412,7 @@
    "students": 102,
    "grade1_classes": 1,
    "graduates_prev_year": 31,
+   "seniors_prev_year": 32,
    "note": "",
    "departments": [
     {
@@ -3351,6 +3440,7 @@
    "students": 500,
    "grade1_classes": 3,
    "graduates_prev_year": 89,
+   "seniors_prev_year": 92,
    "note": "",
    "departments": [
     {
@@ -3378,6 +3468,7 @@
    "students": 412,
    "grade1_classes": 3,
    "graduates_prev_year": 137,
+   "seniors_prev_year": 138,
    "note": "",
    "departments": [
     {
@@ -3405,6 +3496,7 @@
    "students": 109,
    "grade1_classes": 1,
    "graduates_prev_year": 18,
+   "seniors_prev_year": 20,
    "note": "",
    "departments": [
     {
@@ -3432,6 +3524,7 @@
    "students": 425,
    "grade1_classes": 4,
    "graduates_prev_year": 99,
+   "seniors_prev_year": 133,
    "note": "",
    "departments": [
     {
@@ -3472,6 +3565,7 @@
    "students": 76,
    "grade1_classes": 2,
    "graduates_prev_year": 33,
+   "seniors_prev_year": 40,
    "note": "",
    "departments": [
     {
@@ -3499,6 +3593,7 @@
    "students": 159,
    "grade1_classes": 2,
    "graduates_prev_year": 58,
+   "seniors_prev_year": 60,
    "note": "",
    "departments": [
     {
@@ -3526,6 +3621,7 @@
    "students": 44,
    "grade1_classes": 1,
    "graduates_prev_year": 14,
+   "seniors_prev_year": 20,
    "note": "",
    "departments": [
     {
@@ -3553,6 +3649,7 @@
    "students": 516,
    "grade1_classes": 6,
    "graduates_prev_year": 161,
+   "seniors_prev_year": 179,
    "note": "",
    "departments": [
     {
@@ -3606,6 +3703,7 @@
    "students": 197,
    "grade1_classes": 2,
    "graduates_prev_year": 73,
+   "seniors_prev_year": 72,
    "note": "",
    "departments": [
     {
@@ -3646,6 +3744,7 @@
    "students": 145,
    "grade1_classes": 3,
    "graduates_prev_year": 62,
+   "seniors_prev_year": 69,
    "note": "",
    "departments": [
     {
@@ -3712,6 +3811,7 @@
    "students": 80,
    "grade1_classes": 1,
    "graduates_prev_year": 22,
+   "seniors_prev_year": 29,
    "note": "",
    "departments": [
     {
@@ -3739,6 +3839,7 @@
    "students": 90,
    "grade1_classes": 1,
    "graduates_prev_year": 31,
+   "seniors_prev_year": 31,
    "note": "",
    "departments": [
     {
@@ -3766,6 +3867,7 @@
    "students": 1106,
    "grade1_classes": 10,
    "graduates_prev_year": 327,
+   "seniors_prev_year": 359,
    "note": "",
    "departments": [
     {
@@ -3845,6 +3947,7 @@
    "students": 516,
    "grade1_classes": 5,
    "graduates_prev_year": 163,
+   "seniors_prev_year": 177,
    "note": "",
    "departments": [
     {
@@ -3898,6 +4001,7 @@
    "students": 208,
    "grade1_classes": 2,
    "graduates_prev_year": 66,
+   "seniors_prev_year": 69,
    "note": "",
    "departments": [
     {
@@ -3938,6 +4042,7 @@
    "students": 421,
    "grade1_classes": 4,
    "graduates_prev_year": 124,
+   "seniors_prev_year": 143,
    "note": "",
    "departments": [
     {
@@ -3978,6 +4083,7 @@
    "students": 362,
    "grade1_classes": 4,
    "graduates_prev_year": 108,
+   "seniors_prev_year": 122,
    "note": "",
    "departments": [
     {
@@ -4031,6 +4137,7 @@
    "students": 551,
    "grade1_classes": 5,
    "graduates_prev_year": 159,
+   "seniors_prev_year": 202,
    "note": "",
    "departments": [
     {
@@ -4084,6 +4191,7 @@
    "students": 526,
    "grade1_classes": 4,
    "graduates_prev_year": 175,
+   "seniors_prev_year": 177,
    "note": "",
    "departments": [
     {
@@ -4124,6 +4232,7 @@
    "students": 427,
    "grade1_classes": 2,
    "graduates_prev_year": 83,
+   "seniors_prev_year": 84,
    "note": "",
    "departments": [
     {
@@ -4151,6 +4260,7 @@
    "students": 423,
    "grade1_classes": 3,
    "graduates_prev_year": 110,
+   "seniors_prev_year": 118,
    "note": "",
    "departments": [
     {
@@ -4191,6 +4301,7 @@
    "students": 370,
    "grade1_classes": 3,
    "graduates_prev_year": 121,
+   "seniors_prev_year": 127,
    "note": "",
    "departments": [
     {
@@ -4231,6 +4342,7 @@
    "students": 343,
    "grade1_classes": 1,
    "graduates_prev_year": 50,
+   "seniors_prev_year": 50,
    "note": "",
    "departments": [
     {
@@ -4258,6 +4370,7 @@
    "students": 187,
    "grade1_classes": 1,
    "graduates_prev_year": 33,
+   "seniors_prev_year": 46,
    "note": "",
    "departments": [
     {
@@ -4298,6 +4411,7 @@
    "students": 172,
    "grade1_classes": 1,
    "graduates_prev_year": 84,
+   "seniors_prev_year": 92,
    "note": "",
    "departments": [
     {
@@ -4338,6 +4452,7 @@
    "students": 26,
    "grade1_classes": 1,
    "graduates_prev_year": 11,
+   "seniors_prev_year": 12,
    "note": "",
    "departments": [
     {
@@ -4365,6 +4480,7 @@
    "students": 1103,
    "grade1_classes": 11,
    "graduates_prev_year": 341,
+   "seniors_prev_year": 358,
    "note": "",
    "departments": [
     {
@@ -4431,6 +4547,7 @@
    "students": 1043,
    "grade1_classes": 11,
    "graduates_prev_year": 350,
+   "seniors_prev_year": 358,
    "note": "",
    "departments": [
     {
@@ -4484,6 +4601,7 @@
    "students": 162,
    "grade1_classes": 2,
    "graduates_prev_year": 56,
+   "seniors_prev_year": 61,
    "note": "",
    "departments": [
     {
@@ -4524,6 +4642,7 @@
    "students": 98,
    "grade1_classes": 1,
    "graduates_prev_year": 33,
+   "seniors_prev_year": 35,
    "note": "",
    "departments": [
     {
@@ -4551,6 +4670,7 @@
    "students": 705,
    "grade1_classes": 5,
    "graduates_prev_year": 243,
+   "seniors_prev_year": 291,
    "note": "",
    "departments": [
     {
@@ -4617,6 +4737,7 @@
    "students": 512,
    "grade1_classes": 4,
    "graduates_prev_year": 176,
+   "seniors_prev_year": 177,
    "note": "",
    "departments": [
     {
@@ -4644,6 +4765,7 @@
    "students": 210,
    "grade1_classes": 1,
    "graduates_prev_year": 71,
+   "seniors_prev_year": 77,
    "note": "",
    "departments": [
     {
@@ -4684,6 +4806,7 @@
    "students": 202,
    "grade1_classes": 2,
    "graduates_prev_year": 71,
+   "seniors_prev_year": 79,
    "note": "",
    "departments": [
     {
@@ -4711,6 +4834,7 @@
    "students": 159,
    "grade1_classes": 1,
    "graduates_prev_year": 70,
+   "seniors_prev_year": 91,
    "note": "",
    "departments": [
     {
@@ -4751,6 +4875,7 @@
    "students": 113,
    "grade1_classes": 1,
    "graduates_prev_year": 36,
+   "seniors_prev_year": 46,
    "note": "",
    "departments": [
     {
@@ -4778,6 +4903,7 @@
    "students": 104,
    "grade1_classes": 1,
    "graduates_prev_year": 38,
+   "seniors_prev_year": 39,
    "note": "",
    "departments": [
     {
@@ -4805,6 +4931,7 @@
    "students": 57,
    "grade1_classes": 1,
    "graduates_prev_year": 13,
+   "seniors_prev_year": 18,
    "note": "",
    "departments": [
     {
@@ -4832,6 +4959,7 @@
    "students": 25,
    "grade1_classes": 0,
    "graduates_prev_year": 40,
+   "seniors_prev_year": 42,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -4859,6 +4987,7 @@
    "students": 635,
    "grade1_classes": 6,
    "graduates_prev_year": 206,
+   "seniors_prev_year": 216,
    "note": "",
    "departments": [
     {
@@ -4925,6 +5054,7 @@
    "students": 526,
    "grade1_classes": 5,
    "graduates_prev_year": 150,
+   "seniors_prev_year": 174,
    "note": "",
    "departments": [
     {
@@ -4978,6 +5108,7 @@
    "students": 299,
    "grade1_classes": 3,
    "graduates_prev_year": 92,
+   "seniors_prev_year": 104,
    "note": "",
    "departments": [
     {
@@ -5018,6 +5149,7 @@
    "students": 255,
    "grade1_classes": 3,
    "graduates_prev_year": 73,
+   "seniors_prev_year": 83,
    "note": "",
    "departments": [
     {
@@ -5058,6 +5190,7 @@
    "students": 204,
    "grade1_classes": 2,
    "graduates_prev_year": 73,
+   "seniors_prev_year": 73,
    "note": "",
    "departments": [
     {
@@ -5085,6 +5218,7 @@
    "students": 21,
    "grade1_classes": 0,
    "graduates_prev_year": 16,
+   "seniors_prev_year": 18,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -5112,6 +5246,7 @@
    "students": 1032,
    "grade1_classes": 10,
    "graduates_prev_year": 319,
+   "seniors_prev_year": 353,
    "note": "",
    "departments": [
     {
@@ -5165,6 +5300,7 @@
    "students": 508,
    "grade1_classes": 5,
    "graduates_prev_year": 147,
+   "seniors_prev_year": 162,
    "note": "",
    "departments": [
     {
@@ -5205,6 +5341,7 @@
    "students": 453,
    "grade1_classes": 4,
    "graduates_prev_year": 106,
+   "seniors_prev_year": 119,
    "note": "",
    "departments": [
     {
@@ -5258,6 +5395,7 @@
    "students": 440,
    "grade1_classes": 4,
    "graduates_prev_year": 100,
+   "seniors_prev_year": 125,
    "note": "",
    "departments": [
     {
@@ -5298,6 +5436,7 @@
    "students": 215,
    "grade1_classes": 3,
    "graduates_prev_year": 67,
+   "seniors_prev_year": 79,
    "note": "",
    "departments": [
     {
@@ -5338,6 +5477,7 @@
    "students": 97,
    "grade1_classes": 1,
    "graduates_prev_year": 34,
+   "seniors_prev_year": 34,
    "note": "",
    "departments": [
     {
@@ -5365,6 +5505,7 @@
    "students": 195,
    "grade1_classes": 3,
    "graduates_prev_year": 57,
+   "seniors_prev_year": 62,
    "note": "",
    "departments": [
     {
@@ -5405,6 +5546,7 @@
    "students": 206,
    "grade1_classes": 2,
    "graduates_prev_year": 65,
+   "seniors_prev_year": 68,
    "note": "",
    "departments": [
     {
@@ -5445,6 +5587,7 @@
    "students": 91,
    "grade1_classes": 2,
    "graduates_prev_year": 36,
+   "seniors_prev_year": 38,
    "note": "",
    "departments": [
     {
@@ -5485,6 +5628,7 @@
    "students": 235,
    "grade1_classes": 5,
    "graduates_prev_year": 94,
+   "seniors_prev_year": 108,
    "note": "",
    "departments": [
     {
@@ -5564,6 +5708,7 @@
    "students": 566,
    "grade1_classes": 8,
    "graduates_prev_year": 230,
+   "seniors_prev_year": 238,
    "note": "",
    "departments": [
     {
@@ -5617,6 +5762,7 @@
    "students": 190,
    "grade1_classes": 4,
    "graduates_prev_year": 48,
+   "seniors_prev_year": 73,
    "note": "",
    "departments": [
     {
@@ -5683,6 +5829,7 @@
    "students": 181,
    "grade1_classes": 3,
    "graduates_prev_year": 53,
+   "seniors_prev_year": 58,
    "note": "",
    "departments": [
     {
@@ -5736,6 +5883,7 @@
    "students": 99,
    "grade1_classes": 1,
    "graduates_prev_year": 29,
+   "seniors_prev_year": 34,
    "note": "",
    "departments": [
     {
@@ -5763,6 +5911,7 @@
    "students": 10,
    "grade1_classes": 1,
    "graduates_prev_year": 7,
+   "seniors_prev_year": 11,
    "note": "",
    "departments": [
     {
@@ -5790,6 +5939,7 @@
    "students": 203,
    "grade1_classes": 2,
    "graduates_prev_year": 58,
+   "seniors_prev_year": 67,
    "note": "",
    "departments": [
     {
@@ -5817,6 +5967,7 @@
    "students": 203,
    "grade1_classes": 2,
    "graduates_prev_year": 56,
+   "seniors_prev_year": 64,
    "note": "",
    "departments": [
     {
@@ -5857,6 +6008,7 @@
    "students": 234,
    "grade1_classes": 3,
    "graduates_prev_year": 73,
+   "seniors_prev_year": 80,
    "note": "",
    "departments": [
     {
@@ -5897,6 +6049,7 @@
    "students": 43,
    "grade1_classes": 1,
    "graduates_prev_year": 15,
+   "seniors_prev_year": 16,
    "note": "",
    "departments": [
     {
@@ -5924,6 +6077,7 @@
    "students": 388,
    "grade1_classes": 4,
    "graduates_prev_year": 134,
+   "seniors_prev_year": 142,
    "note": "",
    "departments": [
     {
@@ -5964,6 +6118,7 @@
    "students": 386,
    "grade1_classes": 6,
    "graduates_prev_year": 165,
+   "seniors_prev_year": 186,
    "note": "",
    "departments": [
     {
@@ -6017,6 +6172,7 @@
    "students": 133,
    "grade1_classes": 4,
    "graduates_prev_year": 58,
+   "seniors_prev_year": 76,
    "note": "",
    "departments": [
     {
@@ -6070,6 +6226,7 @@
    "students": 89,
    "grade1_classes": 2,
    "graduates_prev_year": 38,
+   "seniors_prev_year": 51,
    "note": "",
    "departments": [
     {
@@ -6097,6 +6254,7 @@
    "students": 52,
    "grade1_classes": 0,
    "graduates_prev_year": 0,
+   "seniors_prev_year": 0,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -6124,6 +6282,7 @@
    "students": 29,
    "grade1_classes": 0,
    "graduates_prev_year": 5,
+   "seniors_prev_year": 6,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -6151,6 +6310,7 @@
    "students": 493,
    "grade1_classes": 5,
    "graduates_prev_year": 145,
+   "seniors_prev_year": 150,
    "note": "",
    "departments": [
     {
@@ -6204,6 +6364,7 @@
    "students": 496,
    "grade1_classes": 4,
    "graduates_prev_year": 85,
+   "seniors_prev_year": 88,
    "note": "",
    "departments": [
     {
@@ -6231,6 +6392,7 @@
    "students": 625,
    "grade1_classes": 7,
    "graduates_prev_year": 216,
+   "seniors_prev_year": 227,
    "note": "",
    "departments": [
     {
@@ -6284,6 +6446,7 @@
    "students": 411,
    "grade1_classes": 5,
    "graduates_prev_year": 122,
+   "seniors_prev_year": 149,
    "note": "",
    "departments": [
     {
@@ -6350,6 +6513,7 @@
    "students": 108,
    "grade1_classes": 1,
    "graduates_prev_year": 21,
+   "seniors_prev_year": 23,
    "note": "",
    "departments": [
     {
@@ -6377,6 +6541,7 @@
    "students": 42,
    "grade1_classes": 0,
    "graduates_prev_year": 22,
+   "seniors_prev_year": 24,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -6404,6 +6569,7 @@
    "students": 141,
    "grade1_classes": 2,
    "graduates_prev_year": 55,
+   "seniors_prev_year": 67,
    "note": "",
    "departments": [
     {
@@ -6431,6 +6597,7 @@
    "students": 185,
    "grade1_classes": 2,
    "graduates_prev_year": 53,
+   "seniors_prev_year": 66,
    "note": "",
    "departments": [
     {
@@ -6458,6 +6625,7 @@
    "students": 587,
    "grade1_classes": 3,
    "graduates_prev_year": 158,
+   "seniors_prev_year": 163,
    "note": "",
    "departments": [
     {
@@ -6485,6 +6653,7 @@
    "students": 637,
    "grade1_classes": 6,
    "graduates_prev_year": 205,
+   "seniors_prev_year": 212,
    "note": "",
    "departments": [
     {
@@ -6538,6 +6707,7 @@
    "students": 290,
    "grade1_classes": 3,
    "graduates_prev_year": 87,
+   "seniors_prev_year": 95,
    "note": "",
    "departments": [
     {
@@ -6591,6 +6761,7 @@
    "students": 211,
    "grade1_classes": 4,
    "graduates_prev_year": 91,
+   "seniors_prev_year": 97,
    "note": "",
    "departments": [
     {
@@ -6631,6 +6802,7 @@
    "students": 251,
    "grade1_classes": 4,
    "graduates_prev_year": 75,
+   "seniors_prev_year": 94,
    "note": "",
    "departments": [
     {
@@ -6671,6 +6843,7 @@
    "students": 153,
    "grade1_classes": 3,
    "graduates_prev_year": 27,
+   "seniors_prev_year": 29,
    "note": "",
    "departments": [
     {
@@ -6711,6 +6884,7 @@
    "students": 135,
    "grade1_classes": 2,
    "graduates_prev_year": 35,
+   "seniors_prev_year": 43,
    "note": "",
    "departments": [
     {
@@ -6738,6 +6912,7 @@
    "students": 84,
    "grade1_classes": 2,
    "graduates_prev_year": 18,
+   "seniors_prev_year": 24,
    "note": "",
    "departments": [
     {
@@ -6778,6 +6953,7 @@
    "students": 84,
    "grade1_classes": 2,
    "graduates_prev_year": 25,
+   "seniors_prev_year": 27,
    "note": "",
    "departments": [
     {
@@ -6818,6 +6994,7 @@
    "students": 75,
    "grade1_classes": 2,
    "graduates_prev_year": 36,
+   "seniors_prev_year": 40,
    "note": "",
    "departments": [
     {
@@ -6858,6 +7035,7 @@
    "students": 185,
    "grade1_classes": 1,
    "graduates_prev_year": 49,
+   "seniors_prev_year": 99,
    "note": "",
    "departments": [
     {
@@ -6898,6 +7076,7 @@
    "students": 173,
    "grade1_classes": 1,
    "graduates_prev_year": 36,
+   "seniors_prev_year": 39,
    "note": "",
    "departments": [
     {
@@ -6925,6 +7104,7 @@
    "students": 122,
    "grade1_classes": 1,
    "graduates_prev_year": 34,
+   "seniors_prev_year": 34,
    "note": "",
    "departments": [
     {
@@ -6952,6 +7132,7 @@
    "students": 107,
    "grade1_classes": 2,
    "graduates_prev_year": 42,
+   "seniors_prev_year": 50,
    "note": "",
    "departments": [
     {
@@ -6992,6 +7173,7 @@
    "students": 972,
    "grade1_classes": 10,
    "graduates_prev_year": 336,
+   "seniors_prev_year": 343,
    "note": "",
    "departments": [
     {
@@ -7058,6 +7240,7 @@
    "students": 344,
    "grade1_classes": 4,
    "graduates_prev_year": 106,
+   "seniors_prev_year": 120,
    "note": "",
    "departments": [
     {
@@ -7111,6 +7294,7 @@
    "students": 301,
    "grade1_classes": 4,
    "graduates_prev_year": 97,
+   "seniors_prev_year": 115,
    "note": "",
    "departments": [
     {
@@ -7177,6 +7361,7 @@
    "students": 133,
    "grade1_classes": 2,
    "graduates_prev_year": 55,
+   "seniors_prev_year": 57,
    "note": "",
    "departments": [
     {
@@ -7217,6 +7402,7 @@
    "students": 75,
    "grade1_classes": 1,
    "graduates_prev_year": 26,
+   "seniors_prev_year": 31,
    "note": "",
    "departments": [
     {
@@ -7244,6 +7430,7 @@
    "students": 55,
    "grade1_classes": 2,
    "graduates_prev_year": 17,
+   "seniors_prev_year": 18,
    "note": "",
    "departments": [
     {
@@ -7284,6 +7471,7 @@
    "students": 51,
    "grade1_classes": 1,
    "graduates_prev_year": 22,
+   "seniors_prev_year": 31,
    "note": "",
    "departments": [
     {
@@ -7311,6 +7499,7 @@
    "students": 18,
    "grade1_classes": 1,
    "graduates_prev_year": 17,
+   "seniors_prev_year": 18,
    "note": "",
    "departments": [
     {
@@ -7338,6 +7527,7 @@
    "students": 110,
    "grade1_classes": 1,
    "graduates_prev_year": 0,
+   "seniors_prev_year": 0,
    "note": "",
    "departments": [
     {
@@ -7365,6 +7555,7 @@
    "students": 78,
    "grade1_classes": 1,
    "graduates_prev_year": 33,
+   "seniors_prev_year": 35,
    "note": "",
    "departments": [
     {
@@ -7392,6 +7583,7 @@
    "students": 36,
    "grade1_classes": 1,
    "graduates_prev_year": 0,
+   "seniors_prev_year": null,
    "note": "",
    "departments": [
     {
@@ -7419,6 +7611,7 @@
    "students": 35,
    "grade1_classes": 0,
    "graduates_prev_year": 15,
+   "seniors_prev_year": 23,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -7446,6 +7639,7 @@
    "students": 981,
    "grade1_classes": 9,
    "graduates_prev_year": 277,
+   "seniors_prev_year": 317,
    "note": "",
    "departments": [
     {
@@ -7512,6 +7706,7 @@
    "students": 805,
    "grade1_classes": 8,
    "graduates_prev_year": 222,
+   "seniors_prev_year": 275,
    "note": "",
    "departments": [
     {
@@ -7591,6 +7786,7 @@
    "students": 294,
    "grade1_classes": 3,
    "graduates_prev_year": 87,
+   "seniors_prev_year": 97,
    "note": "",
    "departments": [
     {
@@ -7631,6 +7827,7 @@
    "students": 375,
    "grade1_classes": 4,
    "graduates_prev_year": 92,
+   "seniors_prev_year": 125,
    "note": "",
    "departments": [
     {
@@ -7684,6 +7881,7 @@
    "students": 124,
    "grade1_classes": 2,
    "graduates_prev_year": 29,
+   "seniors_prev_year": 33,
    "note": "",
    "departments": [
     {
@@ -7711,6 +7909,7 @@
    "students": 1831,
    "grade1_classes": 9,
    "graduates_prev_year": 560,
+   "seniors_prev_year": 588,
    "note": "",
    "departments": [
     {
@@ -7777,6 +7976,7 @@
    "students": 409,
    "grade1_classes": 2,
    "graduates_prev_year": 157,
+   "seniors_prev_year": 173,
    "note": "",
    "departments": [
     {
@@ -7817,6 +8017,7 @@
    "students": 183,
    "grade1_classes": 3,
    "graduates_prev_year": 93,
+   "seniors_prev_year": 93,
    "note": "",
    "departments": [
     {
@@ -7870,6 +8071,7 @@
    "students": 162,
    "grade1_classes": 1,
    "graduates_prev_year": 29,
+   "seniors_prev_year": 29,
    "note": "",
    "departments": [
     {
@@ -7897,6 +8099,7 @@
    "students": 110,
    "grade1_classes": 1,
    "graduates_prev_year": 44,
+   "seniors_prev_year": 48,
    "note": "",
    "departments": [
     {
@@ -7924,6 +8127,7 @@
    "students": 95,
    "grade1_classes": 0,
    "graduates_prev_year": 49,
+   "seniors_prev_year": 55,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -7964,6 +8168,7 @@
    "students": 9,
    "grade1_classes": 1,
    "graduates_prev_year": 29,
+   "seniors_prev_year": 31,
    "note": "",
    "departments": [
     {
@@ -7991,6 +8196,7 @@
    "students": 1459,
    "grade1_classes": 15,
    "graduates_prev_year": 433,
+   "seniors_prev_year": 462,
    "note": "",
    "departments": [
     {
@@ -8057,6 +8263,7 @@
    "students": 384,
    "grade1_classes": 4,
    "graduates_prev_year": 98,
+   "seniors_prev_year": 136,
    "note": "",
    "departments": [
     {
@@ -8097,6 +8304,7 @@
    "students": 303,
    "grade1_classes": 3,
    "graduates_prev_year": 100,
+   "seniors_prev_year": 120,
    "note": "",
    "departments": [
     {
@@ -8137,6 +8345,7 @@
    "students": 818,
    "grade1_classes": 10,
    "graduates_prev_year": 208,
+   "seniors_prev_year": 296,
    "note": "",
    "departments": [
     {
@@ -8203,6 +8412,7 @@
    "students": 536,
    "grade1_classes": 4,
    "graduates_prev_year": 134,
+   "seniors_prev_year": 152,
    "note": "",
    "departments": [
     {
@@ -8256,6 +8466,7 @@
    "students": 504,
    "grade1_classes": 3,
    "graduates_prev_year": 112,
+   "seniors_prev_year": 125,
    "note": "",
    "departments": [
     {
@@ -8296,6 +8507,7 @@
    "students": 352,
    "grade1_classes": 3,
    "graduates_prev_year": 56,
+   "seniors_prev_year": 63,
    "note": "",
    "departments": [
     {
@@ -8336,6 +8548,7 @@
    "students": 193,
    "grade1_classes": 2,
    "graduates_prev_year": 93,
+   "seniors_prev_year": 93,
    "note": "",
    "departments": [
     {
@@ -8376,6 +8589,7 @@
    "students": 416,
    "grade1_classes": 4,
    "graduates_prev_year": 131,
+   "seniors_prev_year": 143,
    "note": "",
    "departments": [
     {
@@ -8416,6 +8630,7 @@
    "students": 102,
    "grade1_classes": 3,
    "graduates_prev_year": 28,
+   "seniors_prev_year": 44,
    "note": "",
    "departments": [
     {
@@ -8482,6 +8697,7 @@
    "students": 74,
    "grade1_classes": 2,
    "graduates_prev_year": 15,
+   "seniors_prev_year": 18,
    "note": "",
    "departments": [
     {
@@ -8509,6 +8725,7 @@
    "students": 46,
    "grade1_classes": 1,
    "graduates_prev_year": 14,
+   "seniors_prev_year": 24,
    "note": "",
    "departments": [
     {
@@ -8536,6 +8753,7 @@
    "students": 201,
    "grade1_classes": 2,
    "graduates_prev_year": 58,
+   "seniors_prev_year": 67,
    "note": "",
    "departments": [
     {
@@ -8589,6 +8807,7 @@
    "students": 49,
    "grade1_classes": 2,
    "graduates_prev_year": 16,
+   "seniors_prev_year": 18,
    "note": "",
    "departments": [
     {
@@ -8616,6 +8835,7 @@
    "students": 47,
    "grade1_classes": 1,
    "graduates_prev_year": 13,
+   "seniors_prev_year": 13,
    "note": "",
    "departments": [
     {
@@ -8643,6 +8863,7 @@
    "students": 29,
    "grade1_classes": 1,
    "graduates_prev_year": 8,
+   "seniors_prev_year": 17,
    "note": "",
    "departments": [
     {
@@ -8670,6 +8891,7 @@
    "students": 131,
    "grade1_classes": 1,
    "graduates_prev_year": 33,
+   "seniors_prev_year": 39,
    "note": "",
    "departments": [
     {
@@ -8697,6 +8919,7 @@
    "students": 459,
    "grade1_classes": 5,
    "graduates_prev_year": 140,
+   "seniors_prev_year": 159,
    "note": "",
    "departments": [
     {
@@ -8750,6 +8973,7 @@
    "students": 100,
    "grade1_classes": 1,
    "graduates_prev_year": 33,
+   "seniors_prev_year": 36,
    "note": "",
    "departments": [
     {
@@ -8777,6 +9001,7 @@
    "students": 20,
    "grade1_classes": 1,
    "graduates_prev_year": 6,
+   "seniors_prev_year": 6,
    "note": "",
    "departments": [
     {
@@ -8804,6 +9029,7 @@
    "students": 453,
    "grade1_classes": 5,
    "graduates_prev_year": 104,
+   "seniors_prev_year": 149,
    "note": "",
    "departments": [
     {
@@ -8844,6 +9070,7 @@
    "students": 335,
    "grade1_classes": 4,
    "graduates_prev_year": 94,
+   "seniors_prev_year": 120,
    "note": "",
    "departments": [
     {
@@ -8897,6 +9124,7 @@
    "students": 35,
    "grade1_classes": 2,
    "graduates_prev_year": 17,
+   "seniors_prev_year": 20,
    "note": "",
    "departments": [
     {
@@ -8950,6 +9178,7 @@
    "students": 25,
    "grade1_classes": 1,
    "graduates_prev_year": 5,
+   "seniors_prev_year": 5,
    "note": "",
    "departments": [
     {
@@ -8977,6 +9206,7 @@
    "students": 274,
    "grade1_classes": 6,
    "graduates_prev_year": 98,
+   "seniors_prev_year": 107,
    "note": "",
    "departments": [
     {
@@ -9030,6 +9260,7 @@
    "students": 24,
    "grade1_classes": 1,
    "graduates_prev_year": 4,
+   "seniors_prev_year": 4,
    "note": "",
    "departments": [
     {
@@ -9057,6 +9288,7 @@
    "students": 404,
    "grade1_classes": 6,
    "graduates_prev_year": 106,
+   "seniors_prev_year": 153,
    "note": "",
    "departments": [
     {
@@ -9110,6 +9342,7 @@
    "students": 44,
    "grade1_classes": 2,
    "graduates_prev_year": 9,
+   "seniors_prev_year": 10,
    "note": "",
    "departments": [
     {
@@ -9150,6 +9383,7 @@
    "students": 21,
    "grade1_classes": 1,
    "graduates_prev_year": 7,
+   "seniors_prev_year": 11,
    "note": "",
    "departments": [
     {
@@ -9177,6 +9411,7 @@
    "students": 15,
    "grade1_classes": 1,
    "graduates_prev_year": 7,
+   "seniors_prev_year": 7,
    "note": "",
    "departments": [
     {
@@ -9204,6 +9439,7 @@
    "students": 131,
    "grade1_classes": 2,
    "graduates_prev_year": 30,
+   "seniors_prev_year": 34,
    "note": "",
    "departments": [
     {
@@ -9244,6 +9480,7 @@
    "students": 46,
    "grade1_classes": 1,
    "graduates_prev_year": 6,
+   "seniors_prev_year": 14,
    "note": "",
    "departments": [
     {
@@ -9271,6 +9508,7 @@
    "students": 44,
    "grade1_classes": 1,
    "graduates_prev_year": 16,
+   "seniors_prev_year": 22,
    "note": "",
    "departments": [
     {
@@ -9298,6 +9536,7 @@
    "students": 372,
    "grade1_classes": 6,
    "graduates_prev_year": 129,
+   "seniors_prev_year": 165,
    "note": "",
    "departments": [
     {
@@ -9364,6 +9603,7 @@
    "students": 7,
    "grade1_classes": 0,
    "graduates_prev_year": 0,
+   "seniors_prev_year": 0,
    "note": "114學年一年級未招生",
    "departments": [
     {
@@ -9391,6 +9631,7 @@
    "students": 70,
    "grade1_classes": 2,
    "graduates_prev_year": 22,
+   "seniors_prev_year": 23,
    "note": "",
    "departments": [
     {
@@ -9431,6 +9672,7 @@
    "students": 156,
    "grade1_classes": 2,
    "graduates_prev_year": 49,
+   "seniors_prev_year": 59,
    "note": "",
    "departments": [
     {
@@ -9471,6 +9713,7 @@
    "students": 19,
    "grade1_classes": 1,
    "graduates_prev_year": 2,
+   "seniors_prev_year": 2,
    "note": "",
    "departments": [
     {
@@ -9498,6 +9741,7 @@
    "students": 236,
    "grade1_classes": 3,
    "graduates_prev_year": 63,
+   "seniors_prev_year": 79,
    "note": "",
    "departments": [
     {
@@ -9551,6 +9795,7 @@
    "students": 84,
    "grade1_classes": 1,
    "graduates_prev_year": 25,
+   "seniors_prev_year": 32,
    "note": "",
    "departments": [
     {

@@ -23,7 +23,8 @@
   - 錄取國立：錄取學校以「國立」開頭、含「市立」（例如臺北市立大學），或是沒寫「國立」的國立學校（NATIONAL 名單）。
     軍校（軍官學校、航空技術學院、國防大學等）不算國立。
   - 榜單只列國立／公立的學校用 `compute --only-national`：狀態記「只列國立」，「有錄取學生」留空，明細照存。
-  - 國立錄取率 = 錄取國立的學生數 ÷ 該群上學年畢業生數（教育部資料）。
+  - 國立錄取率 = 錄取國立的學生數 ÷ 該群「上屆三年級」人數（教育部資料，前一學年三年級在學人數）。
+    不用「上學年畢業生數」：那只算拿到畢業證書的人（全國約 89%），榜單上還有沒拿到證書的學生。
   - 台科、北科：錄取「人次」，同一人錄兩系算兩次。
   - 錄取 ≠ 就讀。
 """
@@ -42,7 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "data/bangdan/results.csv"
 DETAIL_DIR = ROOT / "data/bangdan/detail"
 ROW_FIELDS = ["班級", "姓名", "錄取學校", "錄取系所", "管道"]
-FIELDS = ["縣市", "學校", "類別", "學年", "狀態", "畢業生數", "有錄取學生", "錄取國立", "台科", "北科", "備註", "來源", "查核日期"]
+FIELDS = ["縣市", "學校", "類別", "學年", "狀態", "上屆三年級", "有錄取學生", "錄取國立", "台科", "北科", "備註", "來源", "查核日期"]
 CLASS_RE = re.compile(r"^[一-鿿]{1,4}三[甲乙丙丁1-9]?$|^[一-鿿]{1,2}三\d$|^三[一-鿿]{1,3}$")
 SCHOOL_RE = re.compile(r"(大學|學院|專科學校|警察|軍.*學校|學校)$")
 NAT_RE = re.compile(r"^國立|市立")
@@ -52,7 +53,8 @@ NATIONAL = set("""
 臺灣大學 臺灣師範大學 政治大學 清華大學 陽明交通大學 成功大學 中興大學 中央大學 中山大學 中正大學
 臺北大學 嘉義大學 高雄大學 東華大學 暨南國際大學 宜蘭大學 聯合大學 臺東大學 金門大學 屏東大學
 彰化師範大學 高雄師範大學 臺北教育大學 臺中教育大學 臺南大學 臺北藝術大學 臺灣藝術大學 臺南藝術大學
-臺灣體育運動大學 體育大學 臺北護理健康大學 臺灣海洋大學 臺中科技大學
+臺灣體育運動大學 體育大學 臺北護理健康大學 臺灣海洋大學 臺中科技大學 空中大學
+臺灣警察專科學校 中央警察大學 警察專科學校
 臺灣科技大學 臺北科技大學 雲林科技大學 屏東科技大學 高雄科技大學 虎尾科技大學 勤益科技大學
 澎湖科技大學 高雄餐旅大學 臺北商業大學 臺南護理專科學校 臺東專科學校 臺灣戲曲學院
 """.split())
@@ -234,7 +236,7 @@ def graduates(county, school, category):
     for p in sorted((ROOT / "data").glob("schools_*.json"), reverse=True):
         for s in json.loads(p.read_text(encoding="utf-8"))["schools"]:
             if s["county"] == county and s["school"] == school and s["category"] == category:
-                return s.get("graduates_prev_year")
+                return s.get("seniors_prev_year")
     return None
 
 
@@ -293,13 +295,13 @@ def cmd_compute(a):
     classes = sorted({r[c_cls].strip() for r in sel})
     g = a.graduates or graduates(a.county, a.school, a.category)
     print(json.dumps({"班級": classes, "人次": len(sel), "學生": len(stu), "錄取國立": nat, "台科": tk, "北科": bk,
-                      "沒解析到學校": no_school, "畢業生數": g,
+                      "沒解析到學校": no_school, "上屆三年級": g,
                       "國立錄取率": f"{nat / g:.1%}" if g else None}, ensure_ascii=False, indent=1))
     if not g:
-        print("找不到畢業生數：先跑 scripts/fetch_moe.py，或用 --graduates 指定", file=sys.stderr)
+        print("找不到上屆三年級人數：先跑 scripts/fetch_moe.py，或用 --graduates 指定", file=sys.stderr)
     if a.write:
         if not g:
-            sys.exit("沒有畢業生數，不寫入")
+            sys.exit("沒有上屆三年級人數，不寫入")
         note = a.note or ""
         if no_school:
             note = (note + "；" if note else "") + f"{no_school} 筆解析不到錄取學校，數字可能略低"
@@ -308,17 +310,49 @@ def cmd_compute(a):
             note = (note + "；" if note else "") + "榜單只列國立／公立，沒有私立錄取"
         upsert({"縣市": a.county, "學校": a.school, "類別": a.category, "學年": a.year,
                 "狀態": "只列國立" if a.only_national else "完整",
-                "畢業生數": g, "有錄取學生": "" if a.only_national else len(stu), "錄取國立": nat, "台科": tk, "北科": bk,
+                "上屆三年級": g, "有錄取學生": "" if a.only_national else len(stu), "錄取國立": nat, "台科": tk, "北科": bk,
                 "備註": note, "來源": a.source or "", "查核日期": dt.date.today().isoformat()}, a.results)
 
 
 def cmd_status(a):
     row = {"縣市": a.county, "學校": a.school, "類別": a.category, "學年": a.year, "狀態": a.state,
-           "畢業生數": a.graduates or graduates(a.county, a.school, a.category) or "", "有錄取學生": "", "錄取國立": "",
+           "上屆三年級": a.graduates or graduates(a.county, a.school, a.category) or "", "有錄取學生": "", "錄取國立": "",
            "台科": "", "北科": "", "備註": a.note or "", "來源": a.source or "", "查核日期": dt.date.today().isoformat()}
     print(json.dumps(row, ensure_ascii=False))
     if a.write:
         upsert(row, a.results)
+
+
+def cmd_recompute(a):
+    """用明細檔和最新的國立判斷、分母，重算 results.csv 裡所有有數字的列；其他列只更新分母。"""
+    with RESULTS.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        g = graduates(r["縣市"], r["學校"], r["類別"])
+        r["上屆三年級"] = g if g is not None else ""
+        r.pop("畢業生數", None)
+        if r["狀態"] not in ("完整", "只列國立"):
+            continue
+        p = DETAIL_DIR / f'{r["縣市"]}_{r["學校"]}_{r["類別"]}.csv'
+        if not p.exists():
+            print(f"沒有明細檔，跳過：{p.name}", file=sys.stderr)
+            continue
+        with p.open(encoding="utf-8") as f:
+            det = list(csv.DictReader(f))
+        nat = {d["學生編號"] for d in det if is_national(d["錄取學校"])}
+        old = (r["有錄取學生"], r["錄取國立"], r["台科"], r["北科"])
+        r["錄取國立"] = len(nat)
+        r["有錄取學生"] = "" if r["狀態"] == "只列國立" else len({d["學生編號"] for d in det})
+        r["台科"] = sum(1 for d in det if TK_RE.search(d["錄取學校"]))
+        r["北科"] = sum(1 for d in det if BK_RE.search(d["錄取學校"]))
+        new = (str(r["有錄取學生"]), str(r["錄取國立"]), str(r["台科"]), str(r["北科"]))
+        if new != old:
+            print(f'{r["學校"]} {r["類別"]}：有錄取/國立/台科/北科 {"/".join(old)} → {"/".join(new)}')
+    with RESULTS.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"已重算 {RESULTS.relative_to(ROOT)}")
 
 
 def cmd_merge(a):
@@ -340,6 +374,8 @@ def main():
     p.add_argument("-o", "--out", required=True); p.set_defaults(f=cmd_extract_gsheet)
     p = sp.add_parser("merge", help="把平行作業的結果檔併回 results.csv"); p.add_argument("files", nargs="+")
     p.set_defaults(f=cmd_merge)
+    p = sp.add_parser("recompute", help="用明細檔重算 results.csv（改了國立判斷或分母之後用）")
+    p.set_defaults(f=cmd_recompute)
     for name, f in (("compute", cmd_compute), ("status", cmd_status)):
         p = sp.add_parser(name)
         if name == "compute":

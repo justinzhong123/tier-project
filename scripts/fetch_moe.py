@@ -79,6 +79,13 @@ def main():
     year = a.year or max(n(r["year"]) for r in rows)
     tiers = json.loads((ROOT / "data/tiers.json").read_text(encoding="utf-8"))
 
+    # 上屆三年級：前一學年同校同群的三年級在學人數（國立錄取率的分母）
+    seniors = {}
+    for r in rows:
+        if n(r["year"]) == year - 1 and r["level"] == "專業群科" and r["group"] in GROUPS:
+            k = (r["code"], GROUPS[r["group"]])
+            seniors[k] = seniors.get(k, 0) + n(r["m3"]) + n(r["f3"])
+
     S = {}
     for r in rows:
         if n(r["year"]) != year or r["level"] != "專業群科" or r["group"] not in GROUPS:
@@ -88,7 +95,8 @@ def main():
         cat = GROUPS[r["group"]]
         k = (r["code"], cat)
         s = S.setdefault(k, {"county": r["county"], "category": cat, "group": r["group"],
-                             "school": r["school"], "departments": {}, "graduates": 0})
+                             "school": r["school"], "departments": {}, "graduates": 0,
+                             "seniors": seniors.get(k)})
         d = s["departments"].setdefault(r["dept"], {"name": r["dept"], "students": [0, 0, 0], "classes": [0, 0, 0]})
         for i, (m, f, c) in enumerate([("m1", "f1", "c1"), ("m2", "f2", "c2"), ("m3", "f3", "c3")]):
             d["students"][i] += n(r[m]) + n(r[f])
@@ -108,6 +116,7 @@ def main():
             "tier": tier_of(s["school"], public, s["category"], tiers),
             "school": s["school"], "public": public, "students": total,
             "grade1_classes": g1, "graduates_prev_year": s["graduates"],
+            "seniors_prev_year": s["seniors"],
             "note": f"{year}學年一年級未招生" if g1 == 0 else "",
             "departments": [d for d in deps if sum(d["students"]) > 0],
         })
